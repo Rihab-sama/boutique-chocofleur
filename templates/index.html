@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- Scroll to top button -->
+<button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</button>
+
+<!-- Hero Section -->
+<section class="hero text-center text-white d-flex align-items-center justify-content-center">
+    <div class="container">
+        <h1 class="hero-title">Exquisite Blooms<br>& Artisanal Sweets</h1>
+        <p class="hero-subtitle">Curated luxury gifts for every moment. Experience the artistry from a boutique that blends<br>beautiful blooms and handcrafted sweets with passion and care.</p>
+        <div class="hero-buttons mt-4">
+            <a href="/flowers" class="btn btn-hero me-3">Shop Flowers</a>
+            <a href="/flowers" class="btn btn-hero">Shop Chocolates</a>
+        </div>
+    </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="py-5 reveal-section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <h2 class="section-title reveal-item">Best Sellers</h2>
+            <a href="/flowers" class="view-all-link reveal-item">VIEW ALL +</a>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="product-card reveal-item" style="animation-delay: 0.1s;">
+                    <div class="product-image-wrapper">
+                        <img src="/static/img/roses.png" class="product-image" alt="Classic Red Roses" loading="lazy">
+                        <div class="product-overlay">
+                            <a href="/flowers" class="btn-quick-view">Quick View</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">Classic Red Roses</h5>
+                        <p class="product-price">$85.00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="product-card reveal-item" style="animation-delay: 0.2s;">
+                    <div class="product-image-wrapper">
+                        <img src="/static/img/truffles.png" class="product-image" alt="Midnight Truffles" loading="lazy">
+                        <div class="product-overlay">
+                            <a href="/flowers" class="btn-quick-view">Quick View</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">Midnight Truffles</h5>
+                        <p class="product-price">$45.00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="product-card reveal-item" style="animation-delay: 0.3s;">
+                    <div class="product-image-wrapper">
+                        <img src="/static/img/peony.png" class="product-image" alt="Pink Peony Dream" loading="lazy">
+                        <div class="product-overlay">
+                            <a href="/flowers" class="btn-quick-view">Quick View</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">Pink Peony Dream</h5>
+                        <p class="product-price">$95.00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="product-card reveal-item" style="animation-delay: 0.4s;">
+                    <div class="product-image-wrapper">
+                        <img src="/static/img/giftset.png" class="product-image" alt="The Royal Gift Set" loading="lazy">
+                        <div class="product-overlay">
+                            <a href="/flowers" class="btn-quick-view">Quick View</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">The Royal Gift Set</h5>
+                        <p class="product-price">$255.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Shop by Occasion -->
+<section class="py-5 reveal-section">
+    <div class="container">
+        <h2 class="section-title text-center mb-2 reveal-item">Shop by Occasion</h2>
+        <p class="text-center occasion-description mb-5 reveal-item">Find the perfect gesture for every moment, beautifully wrapped and delivered with care.</p>
+        <div class="row g-4 justify-content-center">
+            <div class="col-6 col-md-4">
+                <div class="occasion-card reveal-item" style="animation-delay: 0.1s;">
+                    <img src="/static/img/romance.png" class="occasion-image" alt="Romance" loading="lazy">
+                    <div class="occasion-overlay">
+                        <h5 class="occasion-label">Romance</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="occasion-card reveal-item" style="animation-delay: 0.2s;">
+                    <img src="/static/img/birthday.png" class="occasion-image" alt="Birthday" loading="lazy">
+                    <div class="occasion-overlay">
+                        <h5 class="occasion-label">Birthday</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="occasion-card reveal-item" style="animation-delay: 0.3s;">
+                    <img src="/static/img/sympathy.png" class="occasion-image" alt="Sympathy" loading="lazy">
+                    <div class="occasion-overlay">
+                        <h5 class="occasion-label">Sympathy</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- The Golden Hour Collection -->
+<section class="golden-hour-section reveal-section">
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-md-6 golden-hour-content">
+                <div class="golden-hour-text reveal-item">
+                    <span class="new-collection-label">NEW COLLECTION</span>
+                    <h2 class="golden-hour-title">The Golden Hour Collection</h2>
+                    <p class="golden-hour-description">Inspired by the warmth of the setting sun, featuring amber-hued blooms and caramel-infused delights.</p>
+                    <a href="/flowers" class="btn btn-golden">Explore Collection</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <img src="/static/img/golden-hour.png" class="golden-hour-image reveal-item" alt="Golden Hour Collection" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Scroll reveal animation
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.reveal-item').forEach(item => {
+        observer.observe(item);
+    });
+});
+
+// Scroll to top button
+const scrollToTopBtn = document.getElementById('scrollToTop');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+        scrollToTopBtn.classList.add('visible');
+    } else {
+        scrollToTopBtn.classList.remove('visible');
+    }
+});
+
+scrollToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

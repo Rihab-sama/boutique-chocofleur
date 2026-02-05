@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold mb-4">Votre Panier</h2>
+    {% if cart_items %}
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Quantité</th>
+                <th>Sous-total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>
+                    <div class="d-flex align-items-center">
+                        <img src="/static/img/{{ item.img }}" alt="{{ item.name }}" width="60" class="me-3 rounded">
+                        <div>
+                            <strong>{{ item.name }}</strong><br>
+                            <small class="text-muted">${{ "%.2f"|format(item.price) }} each</small>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="d-flex align-items-center justify-content-center">
+                        <form method="post" action="/update_cart_qty" class="d-inline me-2 update-qty-form">
+                            <input type="hidden" name="product_id" value="{{ item.id }}">
+                            <input type="hidden" name="action" value="decrease">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">−</button>
+                        </form>
+                        <span class="mx-2 fw-bold" style="min-width: 30px; text-align: center;">{{ item.qty }}</span>
+                        <form method="post" action="/update_cart_qty" class="d-inline update-qty-form">
+                            <input type="hidden" name="product_id" value="{{ item.id }}">
+                            <input type="hidden" name="action" value="increase">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">+</button>
+                        </form>
+                    </div>
+                </td>
+                <td class="fw-bold">${{ "%.2f"|format(item.subtotal) }}</td>
+                <td>
+                    <form method="post" action="/remove_from_cart" class="d-inline remove-item-form">
+                        <input type="hidden" name="product_id" value="{{ item.id }}">
+                        <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-between align-items-center">
+        <h4>Total : <span class="text-success">${{ "%.2f"|format(total) }}</span></h4>
+        <div>
+            <a href="/clear_cart" class="btn btn-outline-secondary me-2">Vider le panier</a>
+            <a href="/checkout" class="btn btn-primary">Passer à la caisse</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">Votre panier est vide.</div>
+    <a href="/flowers" class="btn btn-primary">Continuer mes achats</a>
+    {% endif %}
+</div>
+<script>
+    // Suppression AJAX d'un produit du panier
+    const removeForms = document.querySelectorAll('.remove-item-form');
+    removeForms.forEach(form => {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const data = new FormData(form);
+            fetch('/remove_from_cart', {
+                method: 'POST',
+                body: data
+            }).then(res => res.json()).then(resp => {
+                if (resp.success) location.reload();
+            });
+        });
+    });
+    
+    // Mise à jour de la quantité avec AJAX
+    const updateForms = document.querySelectorAll('.update-qty-form');
+    updateForms.forEach(form => {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const data = new FormData(form);
+            fetch('/update_cart_qty', {
+                method: 'POST',
+                body: data
+            }).then(() => {
+                location.reload();
+            });
+        });
+    });
+</script>
+{% endblock %}

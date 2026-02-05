@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold mb-4">Finalisation de la commande</h2>
+    <div class="row">
+        <div class="col-md-7">
+            <form>
+                <h5 class="mb-3">Détails de livraison</h5>
+                <div class="row mb-3">
+                    <div class="col">
+                        <input type="text" class="form-control" placeholder="Prénom" required>
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" placeholder="Nom" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Adresse" required>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <input type="text" class="form-control" placeholder="Ville" required>
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" placeholder="Code postal" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <input type="tel" class="form-control" placeholder="Téléphone" required>
+                </div>
+                <h5 class="mb-3">Méthode de paiement</h5>
+                <div class="card p-3 mb-4 border-warning">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="payment" id="cod" checked>
+                        <label class="form-check-label fw-bold" for="cod">
+                            <span class="me-2">💳</span> Paiement à la livraison
+                        </label>
+                    </div>
+                    <small class="text-muted">Payez le montant total en espèces à notre livreur lors de la livraison.
+                        Veuillez vous assurer d'avoir le montant exact disponible.</small>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">Confirmer la commande</button>
+                <div class="form-text mt-2 text-center">
+                    <span class="text-success">✔</span> Vos informations sont sécurisées et cryptées
+                </div>
+            </form>
+        </div>
+        <div class="col-md-5">
+            <div class="card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Résumé de la commande</h5>
+                {% if cart_items %}
+                <ul class="list-group list-group-flush mb-3">
+                    {% for item in cart_items %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>{{ item.name }} <span class="text-muted small">(Qty: {{ item.qty }})</span></span>
+                        <span>${{ "%.2f"|format(item.subtotal) }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% set subtotal = total %}
+                {% set shipping = 5.00 %}
+                {% set total_due = subtotal + shipping %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <span>${{ "%.2f"|format(subtotal) }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Frais de livraison</span>
+                    <span>${{ "%.2f"|format(shipping) }}</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between fw-bold fs-5">
+                    <span>Total à payer</span>
+                    <span class="text-success">${{ "%.2f"|format(total_due) }}</span>
+                </div>
+                <div class="text-end text-muted small mt-2">Paiement à la livraison</div>
+                {% else %}
+                <div class="alert alert-info">Votre panier est vide.</div>
+                <a href="/flowers" class="btn btn-primary w-100">Continuer mes achats</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h1 class="page-title">Notre Collection</h1>
+                <p class="page-subtitle">Découvrez nos fleurs exquises et chocolats artisanaux</p>
+            </div>
+            <a href="/cart" class="btn-cart-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.5 5.1 16.5H17M17 13V17C17 18.1 17.9 19 19 19C20.1 19 21 18.1 21 17V13M9 19.5C9 20.3 9.7 21 10.5 21C11.3 21 12 20.3 12 19.5C12 18.7 11.3 18 10.5 18C9.7 18 9 18.7 9 19.5ZM20 19.5C20 20.3 20.7 21 21.5 21C22.3 21 23 20.3 23 19.5C23 18.7 22.3 18 21.5 18C20.7 18 20 18.7 20 19.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="cart-text">Panier</span>
+                <span id="cart-count" class="cart-badge">0</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Filters Section -->
+<section class="filters-section">
+    <div class="container">
+        <div class="filters-container">
+            <div class="filter-group">
+                <span class="filter-label">Filtrer par :</span>
+                <form id="category-filter-form" class="filter-buttons">
+                    <button type="button" class="filter-btn active" data-category="all">
+                        <span>Tous</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-category="fleurs">
+                        <span>🌸 Fleurs</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-category="chocolats">
+                        <span>🍫 Chocolats</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section py-5">
+    <div class="container">
+        <div class="row g-4" id="product-list">
+            <!-- Fleurs -->
+            <div class="col-6 col-md-4 col-lg-3 product-card reveal-item" data-category="fleurs" style="animation-delay: 0.1s;">
+                <div class="product-card-inner">
+                    <div class="product-image-wrapper">
+                        <img src="/static/img/roses.png" class="product-image" alt="Classic Red Roses" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view add-to-cart-btn" data-product-id="1">Ajouter au panier</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">Classic Red Roses</h5>
+                        <p class="product-price">$85.00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card reveal-item" data-category="fleurs" style="animation-delay: 0.2s;">
+                <div class="product-card-inner">
+                    <div class="product-image-wrapper">
+                        <img src="/static/img/peony.png" class="product-image" alt="Pink Peony Dream" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view add-to-cart-btn" data-product-id="2">Ajouter au panier</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">Pink Peony Dream</h5>
+                        <p class="product-price">$95.00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card reveal-item" data-category="fleurs" style="animation-delay: 0.3s;">
+                <div class="product-card-inner">
+                    <div class="product-image-wrapper">
+                        <img src="/static/img/tulips.png" class="product-image" alt="Royal Tulips" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view add-to-cart-btn" data-product-id="3">Ajouter au panier</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">Royal Tulips</h5>
+                        <p class="product-price">$48.00</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Chocolats -->
+            <div class="col-6 col-md-4 col-lg-3 product-card reveal-item" data-category="chocolats" style="animation-delay: 0.4s;">
+                <div class="product-card-inner">
+                    <div class="product-image-wrapper">
+                        <img src="/static/img/truffles.png" class="product-image" alt="Midnight Truffles" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view add-to-cart-btn" data-product-id="4">Ajouter au panier</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">Midnight Truffles</h5>
+                        <p class="product-price">$45.00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card reveal-item" data-category="chocolats" style="animation-delay: 0.5s;">
+                <div class="product-card-inner">
+                    <div class="product-image-wrapper">
+                        <img src="/static/img/giftset.png" class="product-image" alt="The Royal Gift Set" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view add-to-cart-btn" data-product-id="5">Ajouter au panier</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">The Royal Gift Set</h5>
+                        <p class="product-price">$255.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    // Filtrage amélioré avec animations
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove active class from all buttons
+            filterButtons.forEach(b => b.classList.remove('active'));
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            const category = this.dataset.category;
+            
+            productCards.forEach((card, index) => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = '';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    });
+
+    // Ajout au panier AJAX
+    const addBtns = document.querySelectorAll('.add-to-cart-btn');
+    const cartCount = document.getElementById('cart-count');
+    addBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const pid = btn.getAttribute('data-product-id');
+            fetch('/add_to_cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'product_id=' + pid
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        cartCount.textContent = data.cart_count;
+                        btn.textContent = '✓ Ajouté !';
+                        btn.style.background = '#28a745';
+                        setTimeout(() => { 
+                            btn.textContent = 'Ajouter au panier';
+                            btn.style.background = '';
+                        }, 1500);
+                        
+                        // Show notification
+                        showNotification('Produit ajouté au panier !');
+                    }
+                });
+        });
+    });
+
+    // Notification function
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.className = 'toast-notification';
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => notification.classList.add('show'), 100);
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+            setTimeout(() => notification.remove(), 400);
+        }, 3000);
+    }
+    
+    // Scroll reveal for products
+    const productObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                productObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.reveal-item').forEach(item => {
+        productObserver.observe(item);
+    });
+</script>
+{% endblock %}
